@@ -1,0 +1,33 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HookReel: tell it the edit</title><meta name="description" content="Free AI video editor for Windows and Linux. Drop in a video, say what you want.">
+<style>
+:root{--bg:#f3f1ff;--ink:#1d1440;--pop:#5b35f5;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#171130;--ink:#efeaff;--pop:#a793ff;--card:#231a47}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:56px 24px}
+h1{font-size:clamp(52px,15vw,112px);line-height:.95;margin:0;letter-spacing:-.04em}
+h2{margin-top:48px}.say{border:2px dashed var(--pop);border-radius:14px;padding:22px;font-size:24px}
+.btn{display:inline-block;background:var(--pop);color:var(--bg);padding:14px 24px;border-radius:10px;font-weight:700;text-decoration:none;margin:0 8px 8px 0}
+#ad{background:#ffe9a8;color:#1d1440;border-radius:10px;padding:14px;margin-top:40px}#ad a{color:inherit}
+table{border-collapse:collapse;width:100%;background:var(--card)}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--bg)}
+</style></head><body><main>
+<h1>HookReel</h1><p>Drop in a video. Say what you want. Get the edit.</p>
+<p class="say">“Make this a 30 second vertical clip, cut the pauses, add captions.”</p>
+<p id="get"><span class="btn">Download coming soon</span></p>
+<h2>What it does</h2>
+<ul><li>Cuts, reframes, changes speed, captions and adds your music</li><li>Tightens pauses with no API key at all</li><li>Looks up current trends and suggests a title and hashtags</li><li>Can add an AI-generated opener with Higgsfield</li></ul>
+<h2>Price</h2><table><tr><th>Free</th><th>Pro, £3.99 (not on sale yet)</th></tr><tr><td>All features, with ads</td><td>All features, no ads</td></tr></table>
+<h2>Before you download</h2><p>You need FFmpeg installed. AI edits need your own Anthropic API key, and AI openers a Higgsfield key; those services charge you separately. Your transcript and instructions are sent to Anthropic for AI edits.</p>
+<div id="ad" hidden></div></main>
+<script>
+fetch("ads.json").then(r=>r.json()).then(list=>{
+  list=list.filter(a=>a.text&&String(a.url).startsWith("https://")); if(!list.length)return;
+  const a=list[Math.random()*list.length|0], el=document.getElementById("ad"), l=document.createElement("a");
+  l.href=a.url; l.rel="sponsored noopener"; l.textContent=a.text; el.append("Ad: ",l); el.hidden=false;
+}).catch(()=>{});
+fetch("https://api.github.com/repos/david057624/hookreel-site/releases/latest").then(r=>r.ok?r.json():null).then(r=>{
+  if(!r||!r.assets.length)return; const p=document.getElementById("get"); p.textContent="";
+  for(const a of r.assets){const l=document.createElement("a");l.className="btn";l.href=a.browser_download_url;
+    l.textContent=a.name.endsWith(".exe")?"Download for Windows":"Download for Linux";p.append(l);}
+}).catch(()=>{});
+</script></body></html>
